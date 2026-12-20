@@ -25,10 +25,6 @@
 | matches.csv | One decided game, including both scores, winner and umpires | Team records, charts and prediction |
 | leaders.csv | One player’s season total for runs or wickets | Top-five comparisons and cap winners |
 
-**தமிழில்** ஒரு போட்டியில் முதலில் பேட்டிங் செய்யும் அணி `first`. இலக்கைத் துரத்தும் அணி `chaser`. வென்ற அணி `winner`. ஒரு சீசனில் அதிக ரன்கள் எடுத்த ஐந்து வீரர்கள் மற்றும் அதிக விக்கெட்டுகள் எடுத்த ஐந்து பந்துவீச்சாளர்களின் விவரங்கள் மட்டுமே இரண்டாவது கோப்பில் உள்ளன.
-
-## Code walkthrough in English and Tamil
-
 The steps follow the notebook. Each example shows selected lines from the full program.
 
 ### 1. Load the libraries and the two CSV files
@@ -39,7 +35,6 @@ matches = pd.read_csv("matches.csv")
 
 I use Pandas to read tables, Matplotlib to draw charts and scikit-learn to train the model.
 
-**தமிழில்** CSV கோப்பை அட்டவணையாகப் படிக்கிறேன். head() முதல் ஐந்து வரிகளைக் காட்டும்.
 
 ### 2. Clean the data
 
@@ -49,7 +44,6 @@ matches = matches.dropna(subset=["winner"])
 
 I remove games with no winner and repeated rows. Sorting by season and match order puts the final last.
 
-**தமிழில்** வெற்றியாளர் விவரம் இல்லாத போட்டிகளையும் நகல் பதிவுகளையும் நீக்குகிறேன்.
 
 ### 3. Compare teams and find each year's champion
 
@@ -60,7 +54,6 @@ champions = matches.groupby("year")["winner"].last()
 
 I count wins for each team. The last winner in each sorted season is the champion.
 
-**தமிழில்** மொத்த வெற்றிகளையும் கோப்பையை வென்ற அணியையும் தனித்தனியாகக் கணக்கிடுகிறேன்.
 
 ### 4. Find Super Over games
 
@@ -70,8 +63,6 @@ tied = matches[matches["super_overs"] > 0]
 
 Six games ended level. One needed two Super Overs, so the total was seven.
 
-**தமிழில்** ஆறு போட்டிகள் சமனில் முடிந்தன. ஒரு போட்டியில் இரண்டு சூப்பர் ஓவர்கள் நடந்ததால் மொத்தம் ஏழு.
-
 ### 5. Count how often each umpire worked
 
 ```python
@@ -79,8 +70,6 @@ umpires = pd.concat([matches["umpire1"], matches["umpire2"]])
 ```
 
 I combine both umpire columns and count appearances. Nitin Menon leads with 69 appointments. This measures frequency, not fan votes.
-
-**தமிழில்** இரண்டு நடுவர்களின் பெயர்களையும் ஒரே பட்டியலில் சேர்த்து ஒவ்வொருவரும் எத்தனை போட்டிகளில் பணியாற்றினார்கள் என்று எண்ணுகிறேன்.
 
 ### 6. Count matches where either team reached 200
 
@@ -90,8 +79,6 @@ high = matches[(matches["score1"] >= 200) | (matches["score2"] >= 200)]
 
 The | symbol means OR. Either team can reach 200. Even if both do, I count the match once. There were 113 such games.
 
-**தமிழில்** ஏதாவது ஓர் அணி 200 ரன்கள் எடுத்தாலும் அந்தப் போட்டியைச் சேர்க்கிறேன். இரு அணிகளும் எடுத்தாலும் ஒருமுறை மட்டுமே எண்ணுகிறேன்.
-
 ### 7. Compare teams chasing targets of 200 or more
 
 ```python
@@ -100,8 +87,6 @@ hard["won"] = hard["chaser"] == hard["winner"]
 ```
 
 A score of 199 sets a target of 200. I exclude rain-adjusted DLS results and Super Over games. Punjab won 5 of 11 such chases.
-
-**தமிழில்** முதல் அணி 199 ரன்கள் எடுத்தால் வெற்றி இலக்கு 200. அதனால்தான் இங்கே 199 முதல் கணக்கிடுகிறேன்.
 
 ### 8. Compare batters and bowlers
 
@@ -113,8 +98,6 @@ bowlers = players[players["metric"] == "wickets"]
 
 I separate runs and wickets and select a season. Missing players may be outside the top five.
 
-**தமிழில்** ஆண்டை மாற்றினால் அந்த சீசனில் முன்னிலையில் உள்ள வீரர்களைப் பார்க்கலாம்.
-
 ### 9. Find the cap winners
 
 ```python
@@ -123,8 +106,6 @@ purple = bowlers.sort_values("total", ascending=False).drop_duplicates("year")
 ```
 
 I sort totals from highest to lowest and keep the first row for each year. The same method finds both caps.
-
-**தமிழில்** அதிக ரன்கள் எடுத்தவருக்கு ஆரஞ்சு கேப். அதிக விக்கெட்டுகள் எடுத்தவருக்கு பர்ப்பிள் கேப்.
 
 ### 10. Show wins by team and year as a heatmap
 
@@ -135,8 +116,6 @@ plt.imshow(table, cmap="Blues", aspect="auto")
 
 Each heatmap cell shows wins for one team in one season. A darker blue means more wins. Zero can also mean the team did not participate.
 
-**தமிழில்** வரிசையில் அணி, நெடுவரிசையில் ஆண்டு. நிறம் அடர்த்தியாக இருந்தால் வெற்றிகள் அதிகம்.
-
 ### 11. Prepare the prediction inputs
 
 ```python
@@ -145,8 +124,6 @@ y = (matches["winner"] == matches["chaser"]).astype(int)
 ```
 
 X stores the two teams and their batting roles as zeros and ones. If CSK bats first and MI chases, first_CSK and chaser_MI are 1. The answer y is 1 if MI wins and 0 if CSK wins.
-
-**தமிழில்** X என்பது மாடலுக்குக் கொடுக்கும் தகவல். y என்பது சரியான விடை. போட்டியின் ஸ்கோரை உள்ளீடாகக் கொடுக்கவில்லை.
 
 ### 12. Train on older seasons and test one year at a time
 
@@ -159,8 +136,6 @@ accuracy = model.score(X[test], y[test])
 
 For each year I train on earlier seasons, then test on that year. fit learns from past results. score returns the fraction of correct predictions.
 
-**தமிழில்** 2025 போட்டிகளைக் கணிக்க 2020 முதல் 2024 வரை நடந்த போட்டிகளை வைத்து மாடலுக்குப் பயிற்சி கொடுக்கிறேன்.
-
 ### 13. Try your own match using all six seasons for training
 
 ```python
@@ -170,9 +145,6 @@ chance = model.predict_proba(game)[0][1]
 ```
 
 After testing, I train on all six seasons for a hypothetical game. The model gives MI a 58.8% chance while chasing against CSK. This is one estimate, separate from test accuracy.
-
-**தமிழில்** 58.8% என்பது இந்தப் போட்டியில் MI வெல்லும் என மாடல் கணித்த வாய்ப்பு. 47.9% என்பது 2025 போட்டிகளில் சரியாகக் கணித்த சதவீதம்.
-
 
 ## Viva questions and short answers
 
